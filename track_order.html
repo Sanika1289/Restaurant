@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <title>Track Order - Delicious Bites Restaurant</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .tracking-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px var(--shadow-light);
+            border: 1px solid var(--border-color);
+        }
+
+        .tracking-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .tracking-header h1 {
+            color: var(--text-primary);
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .tracking-status {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin: 3rem 0;
+            padding: 0 2rem;
+        }
+
+        .tracking-status::before {
+            content: '';
+            position: absolute;
+            top: 25px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--border-color);
+            z-index: 1;
+        }
+
+        .status-step {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            flex: 1;
+        }
+
+        .step-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.5rem;
+            transition: all 0.3s ease;
+            color: var(--text-primary);
+        }
+
+        .status-step.active .step-icon {
+            background: var(--accent-primary);
+            border-color: var(--accent-primary);
+            color: var(--bg-secondary);
+        }
+
+        .step-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .status-step.active .step-label {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .delivery-info {
+            background: var(--bg-tertiary);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+            border: 1px solid var(--border-color);
+        }
+
+        .delivery-info h3 {
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+
+        .delivery-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .detail-item i {
+            color: var(--accent-primary);
+        }
+
+        .estimated-time {
+            text-align: center;
+            margin: 2rem 0;
+            padding: 1rem;
+            background: var(--bg-tertiary);
+            border-radius: 8px;
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .estimated-time i {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent-primary);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .action-btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .contact-btn {
+            background: var(--accent-primary);
+            color: var(--bg-secondary);
+        }
+
+        .contact-btn:hover {
+            background: var(--button-hover);
+            transform: translateY(-2px);
+        }
+
+        .cancel-btn {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .cancel-btn:hover {
+            background: var(--border-color);
+        }
+
+        @media (max-width: 768px) {
+            .tracking-status {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1.5rem;
+                padding: 0;
+            }
+
+            .tracking-status::before {
+                display: none;
+            }
+
+            .status-step {
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+            }
+
+            .step-icon {
+                margin: 0;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-brand">
+                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=50&q=80" alt="Restaurant Logo" class="logo">
+                <h1>Delicious Bites</h1>
+            </div>
+            <button class="mobile-menu-btn" aria-label="Toggle mobile menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="nav-container">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="track_order.html" class="active">Track Order</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <div class="cart-icon">
+                        <a href="cart.html" class="cart-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count">0</span>
+                        </a>
+                    </div>
+                    <div class="user-profile">
+                        <i class="fas fa-user-circle"></i>
+                        <div class="dropdown-content">
+                            <a href="login.html">Login</a>
+                            <a href="signup.html">Sign Up</a>
+                            <a href="profile.html">My Profile</a>
+                            <a href="orders.html">My Orders</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="tracking-container">
+        <div class="tracking-header">
+            <h1>Track Your Order</h1>
+            <p>Order #<span id="order-id">ORD123456</span></p>
+        </div>
+
+        <div class="tracking-status">
+            <div class="status-step active">
+                <div class="step-icon">
+                    <i class="fas fa-utensils"></i>
+                </div>
+                <div class="step-label">Order Confirmed</div>
+            </div>
+            <div class="status-step">
+                <div class="step-icon">
+                    <i class="fas fa-fire"></i>
+                </div>
+                <div class="step-label">Preparing</div>
+            </div>
+            <div class="status-step">
+                <div class="step-icon">
+                    <i class="fas fa-motorcycle"></i>
+                </div>
+                <div class="step-label">On the Way</div>
+            </div>
+            <div class="status-step">
+                <div class="step-icon">
+                    <i class="fas fa-home"></i>
+                </div>
+                <div class="step-label">Delivered</div>
+            </div>
+        </div>
+
+        <div class="delivery-info">
+            <h3>Delivery Information</h3>
+            <div class="delivery-details">
+                <div class="detail-item">
+                    <i class="fas fa-user"></i>
+                    <span id="delivery-name">John Doe</span>
+                </div>
+                <div class="detail-item">
+                    <i class="fas fa-phone"></i>
+                    <span id="delivery-phone">+91 98765 43210</span>
+                </div>
+                <div class="detail-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span id="delivery-address">123 Main Street, City</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="estimated-time">
+            <i class="fas fa-clock"></i>
+            <h3>Estimated Delivery Time</h3>
+            <p id="delivery-time">30-45 minutes</p>
+        </div>
+
+        <div class="action-buttons">
+            <button class="action-btn contact-btn" onclick="contactDelivery()">
+                <i class="fas fa-phone"></i>
+                Contact Delivery
+            </button>
+            <button class="action-btn cancel-btn" onclick="cancelOrder()">
+                <i class="fas fa-times"></i>
+                Cancel Order
+            </button>
+        </div>
+    </main>
+<footer>
+    <div class="footer-content">
+      <div class="footer-section contact-info">
+        <h4>Contact Us</h4>
+        <p>Delicious Bites Restaurant</p>
+        <p>123 Main Street, Your City</p>
+        <p>Phone: +91 98765 43210</p>
+        <p>Email: info@deliciousbites.com</p>
+      </div>
+      <div class="footer-section quick-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="profile.html">Profile</a></li>
+        </ul>
+      </div>
+      <div class="footer-section social-media">
+        <h4>Follow Us</h4>
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+      </div>
+      <div class="footer-section hours">
+        <h4>Opening Hours</h4>
+        <p>Mon-Sun: 10:00 AM - 11:00 PM</p>
+      </div>
+    </div>
+    <p>&copy; 2024 Delicious Bites. All rights reserved.</p>
+  </footer>
+    <script src="script.js"></script>
+    <script src="track_order.js"></script>
+    <script src="chat-widget.js"></script>
+</body>
+</html>

@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+    <head>
+        <meta charset="UTF-8">
+        <title>Menu - Delicious Bites Restaurant</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    </head>
+    <body>
+      <div id="statusBanner" class="status-banner"></div>
+      <header>
+        <nav class="navbar">
+            <div class="nav-brand">
+                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=50&q=80" alt="Restaurant Logo" class="logo">
+                <h1>Delicious Bites</h1>
+            </div>
+            <button class="mobile-menu-btn" aria-label="Toggle mobile menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="nav-container">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="menu.html" class="active">Menu</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="track_order.html">Track order</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <div class="cart-icon">
+                        <a href="cart.html" class="cart-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count">0</span>
+                        </a>
+                    </div>
+                    <div class="user-profile">
+                        <i class="fas fa-user-circle"></i>
+                        <div class="dropdown-content" id="userDropdown">
+                            <!-- Guest User Options (shown when not logged in) -->
+                            <div class="guest-options">
+                                <a href="login.html">Login</a>
+                                <a href="signup.html">Sign Up</a>
+                            </div>
+                            <!-- Logged In User Options (shown when logged in) -->
+                            <div class="logged-in-options" style="display: none;">
+                                <div class="user-info">
+                                    <span class="user-name">Welcome!</span>
+                                    <span class="user-email"></span>
+                                </div>
+                                <a href="profile.html">My Profile</a>
+                                <a href="orders.html">My Orders</a>
+                                <a href="#" id="logoutBtn">Logout</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <!-- Back to Home Section -->
+    <section class="back-to-home">
+      <div class="back-to-home-content">
+        <a href="index.html" class="back-btn">
+          <i class="fas fa-arrow-left"></i>
+          Back to Home
+        </a>
+      </div>
+    </section>
+    <main>
+      <!-- Menu Section with Filters and Search -->
+      <section class="menu">
+        <div class="menu-header">
+          <h2>Our Menu</h2>
+          <div class="search-bar">
+            <input type="text" id="menu-search" placeholder="Search for dishes...">
+            <i class="fas fa-search"></i>
+          </div>
+        </div>
+      
+        <div class="category-filters">
+          <button class="category-btn active" data-category="all">All</button>
+          <button class="category-btn" data-category="starters">Starters</button>
+          <button class="category-btn" data-category="main-course">Main Course</button>
+          <button class="category-btn" data-category="drinks">Drinks</button>
+          <button class="category-btn" data-category="desserts">Desserts</button>
+        </div>
+      
+        <div class="menu-grid">
+          <!-- Starters -->
+          <div class="menu-item" data-category="starters">
+            <div class="menu-item-image">
+              <img src="https://media.istockphoto.com/id/1186759790/photo/paneer-tikka-at-skewers-in-black-bowl-at-dark-slate-background-paneer-tikka-is-an-indian.webp?a=1&b=1&s=612x612&w=0&k=20&c=OGbvmFCV_JDWB8XqIJKEAjXq88NecVPptuC0lk4IxR0=" alt="Paneer Tikka">
+              <div class="menu-item-overlay">
+                <button class="quick-view-btn">Quick View</button>
+              </div>
+            </div>
+            <div class="menu-item-content">
+              <h3>Paneer Tikka</h3>
+              <p class="description">Grilled cottage cheese marinated in spices and yogurt</p>
+              <div class="menu-item-footer">
+                <div class="price">₹250</div>
+                <div class="quantity-selector">
+                  <button class="quantity-btn minus" aria-label="Decrease quantity">-</button>
+                  <input type="number" value="1" min="1" max="10" aria-label="Quantity for Paneer Tikka" title="Quantity">
+                  <button class="quantity-btn plus" aria-label="Increase quantity">+</button>
+                </div>
+                <button class="add-to-cart-btn" onclick="addToOrder('Paneer Tikka', 250)">
+                  <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="menu-item" data-category="starters">
+            <div class="menu-item-image">
+              <img src="https://media.istockphoto.com/id/980106992/photo/samosa-snack-served-with-tomato-ketchup-and-mint-chutney.webp?a=1&b=1&s=612x612&w=0&k=20&c=kLqY6RY-uvHPdGqExrUzas9n4V6GOgoa3XY7ApquWmM=" alt="Samosa">
+              <div class="menu-item-overlay">
+                <button class="quick-view-btn">Quick View</button>
+              </div>
+            </div>
+            <div class="menu-item-content">
+              <h3>Samosa</h3>
+              <p class="description">Crispy pastry filled with spicy potatoes and peas</p>
+              <div class="menu-item-footer">
+                <div class="price">₹60</div>
+                <div class="quantity-selector">
+                  <button class="quantity-btn minus" aria-label="Decrease quantity">-</button>
+                  <input type="number" value="1" min="1" max="10" aria-label="Quantity for Samosa" title="Quantity">
+                  <button class="quantity-btn plus" aria-label="Increase quantity">+</button>
+                </div>
+                <button class="add-to-cart-btn" onclick="addToOrder('Samosa', 60)">
+                  <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="menu-item" data-category="starters">
+            <div class="menu-item-image">
+              <img src="https://media.istockphoto.com/id/694706760/photo/hara-bhara-kabab-or-green-peas-pakode-favourite-indian-starter-menu-or-snacks.webp?a=1&b=1&s=612x612&w=0&k=20&c=e5J0e-0YIzKBQT29N7O778r-2yq8exHZF71Z1mQEBL8=" alt="Hara Bhara Kebab">
+              <div class="menu-item-overlay">
+                <button class="quick-view-btn">Quick View</button>
+              </div>
+            </div>
+            <div class="menu-item-content">
+              <h3>Hara Bhara Kebab</h3>
+              <p class="description">Spinach and green pea patties with Indian spices</p>
+              <div class="menu-item-footer">
+                <div class="price">₹120</div>
+                <div class="quantity-selector">
+                  <button class="quantity-btn minus" aria-label="Decrease quantity">-</button>
+                  <input type="number" value="1" min="1" max="10" aria-label="Quantity for Hara Bhara Kebab" title="Quantity">
+                  <button class="quantity-btn plus" aria-label="Increase quantity">+</button>
+                </div>
+                <button class="add-to-cart-btn" onclick="addToOrder('Hara Bhara Kebab', 120)">
+                  <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+          <!-- New Starters -->
+          <div class="menu-item" data-category="starters">
+            <div class="menu-item-image">
+              <img src="https://media.istockphoto.com/id/1407883404/photo/crispy-onion-bhajis.webp?a=1&b=1&s=612x612&w=0&k=20&c=3_kp5F2p_gAYZrECqBk15YS6aGGNrosIjUsb6AMMmbc=" alt="Onion Bhaji">
+              <div class="menu-item-overlay">
+                <button class="quick-view-btn">Quick View</button>
+              </div>
+            </div>
+            <div class="menu-item-content">
+              <h3>Onion Bhaji</h3>
+              <p class="description">Crispy fried onion fritters with gram flour and spices</p>
+              <div class="menu-item-footer">
+                <div class="price">₹90</div>
+                <div class="quantity-selector">
+                  <button class="quantity-btn minus" aria-label="Decrease quantity">-</button>
+                  <input type="number" value="1" min="1" max="10" aria-label="Quantity for Onion Bhaji" title="Quantity">
+                  <button class="quantity-btn plus" aria-label="Increase quantity">+</button>
+                </div>
+                <button class="add-to-cart-btn" onclick="addToOrder('Onion Bhaji', 90)">
+                  <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="menu-item" data-category="starters">
+            <div class="menu-item-image">
+              <img src="https://media.istockphoto.com/id/1204866788/photo/aloo-tikki%C2%A0is-a-popular-snack-across-india-made-using-mashed-potatoes-close-up-in-a-plate.webp?a=1&b=1&s=612x612&w=0&k=20&c=OVznHR_QxXooof487H3u2CzZgQHsO0elbp0CYlCQvNo=" alt="Aloo Tikki">
+              <div class="menu-item-overlay">
+                <button class="quick-view-btn">Quick View</button>
+              </div>
+            </div>
+            <div class="menu-item-content">
+              <h3>Aloo Tikki</h3>
+              <p class="description">Spiced potato patties served with chutney</p>
+              <div class="menu-item-footer">
+                <div class="price">₹70</div>
+                <div class="quantity-selector">
+                  <button class="quantity-btn minus" aria-label="Decrease quantity">-</button>
+                  <input type="number" value="1" min="1" max="10" aria-label="Quantity for Aloo Tikki" title="Quantity">
+                  <button class="quantity-btn plus" aria-label="Increase quantity">+</button>
+                </div>
+                <button class="add-to-cart-btn" onclick="addToOrder('Aloo Tikki', 70)">
+                  <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+          <!-- Additional Starters -->
+          <div class="menu-item" data-category="starters">
+            <div class="menu-item-image">
+              <img src="https://media.istockphoto.com/id/2126797904/photo/selective-focus-of-indian-food-paneer-roll-or-paneer-kathi-roll.jpg?s=612x612&w=0&k=20&c=11uBJuVbTuHudzD-_HbT5UJ-69n19CE9ehGIvYEvTho=" alt="Veg Spring Roll">
+              <div class="menu-item-overlay">
+                <button class="quick-view-btn">Quick View</button>
+              </div>
+            </div>
+            <div class="menu-item-content">
+              <h3>Veg Spring Roll</h3>
+              <p class="description">Crispy rolls filled with fresh vegetables and noodles</p>
+              <div class="menu-item-footer">
+                <div class="price">₹150</div>
+                <div class="quantity-selector">
+                  <button class="quantity-btn minus" aria-label="Decrease quantity">-</button>
+                  <input type="number" value="1" min="1" max="10" aria-label="Quantity for Veg Spring Roll" title="Quantity">
+                  <button class="quantity-btn plus" aria-label="Increase quantity">+</button>
+                </div>
+                <button class="add-to-cart-btn" onclick="addToOrder('Veg Spring Roll', 150)">
+                  <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="menu-item" data-category="starters">
+            <div class="menu-item-image">
+              <img src="https://media.istockphoto.com/id/1189098439/photo/mushrooms-manchurian-dry-in-black-bowl-at-dark-slate-background-mushroom-manchurian-is-indo.jpg?s=612x612&w=0&k=20&c=p1LzKEeOxLblxS9XNvA2e-igWkR54oxOiDWXAzx-GCY=" alt="Mushroom Manchurian">
+              <div class="menu-item-overlay">
+                <button class="quick-view-btn">Quick View</button>
+              </div>
+            </div>
+            <div class="menu-item-content">
+              <h3>Mushroom Manchurian</h3>
+              <p class="description">Crispy fried mushrooms in spicy Chinese-style sauce</p>
+              <div class="menu-item-footer">
+                <div class="price">₹180</div>
+                <div class="quantity-selector">
+                  <button class="quantity-btn minus" aria-label="Decrease quantity">-</button>
+                  <input type="number" value="1" min="1" max="10" aria-label="Quantity for Mushroom Manchurian" title="Quantity">
+                  <button class="quantity-btn plus" aria-label="Increase quantity">+</button>
+                </div>
+                <button class="add-to-cart-btn" onclick="addToOrder('Mushroom Manchurian', 180)">
+                  <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="menu-item" data-category="starters">
+            <div class="menu-item-image">
+              <img src="https://media.istockphoto.com/id/2216633907/photo/a-bowl-of-corn-chaat-a-popular-indian-street-food-corn-chaat-is-a-flavorful-and-tangy-snack.jpg?s=612x612&w=0&k=20&c=Z-CFY0pdv9feneWOAXLen8SRTsViUMjwae12eP7vuUY=" alt="Corn Chaat">
+              <div class="menu-item-overlay">
+                <button class="quick-view-btn">Quick View</button>
+              </div>
+            </div>
+            <div class="menu-item-content">
+              <h3>Corn Chaat</h3>
+              <p class="description">Sweet corn topped with chutneys, yogurt, and spices</p>
+              <div class="menu-item-footer">
+                <div class="price">₹110</div>
+                <div class="quantity-selector">
+                  <button class="quantity-btn minus" aria-label="Decrease quantity">-</button>
+                  <input type="number" value="1" min="1" max="10" aria-label="Quantity for Corn Chaat" title="Quantity">
+                  <button class="quantity-btn plus" aria-label="Increase quantity">+</button>
+                </div>
+                <button class="add-to-cart-btn" onclick="addToOrder('Corn Chaat', 110)">
+                  <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="menu-item" data-category="starters">
+            <div class="menu-item-image">
+              <img src="https://media.istockphoto.com/id/609932320/photo/fried-mac-and-cheese-balls-selective-focus.jpg?s=612x612&w=0&k=20&c=kuYowih6LnbXiIEgWQoXNU2ZcJrZEQP7w4Ck4WhwsK0=" alt="Cheese Balls">
+              <div class="menu-item-overlay">
+                <button class="quick-view-btn">Quick View</button>
+              </div>
+            </div>
+            <div class="menu-item-content">
+              <h3>Cheese Balls</h3>
+              <p class="description">Deep-fried cheese balls with crispy coating</p>
+              <div class="menu-item-footer">
+                <div class="price">₹200</div>
+                <div class="quantity-selector">
+                  <button class="quantity-btn minus" aria-label="Decrease quantity">-</button>
+                  <input type="number" value="1" min="1" max="10" aria-label="Quantity for Cheese Balls" title="Quantity">
+                  <button class="quantity-btn plus" aria-label="Increase quantity">+</button>
+                </div>
+                <button class="add-to-cart-btn" onclick="addToOrder('Cheese Balls', 200)">
+                  <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+          <!-- Main Course -->
+          <div class="menu-item" data-category="main-course">
+            <div class="menu-item-image">
+              <img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8YnV0dGVyJTIwY2hpY2tlbnxlbnwwfHwwfHx8MA%3D%3D" alt="Butter Chicken">
+              <div class="menu-item-overlay">
+                <button class="quick-view-btn">Quick View</button>
+              </div>
+            </div>
+            <div class="menu-item-content">
+              <h3>Butter Chicken</h3>
+              <p class="description">Tender chicken in a rich, creamy tomato-based curry</p>
+              <div class="menu-item-footer">
+                <div class="price">₹350</div>
+                <div class="quantity-selector">
+                  <button class="quantity-btn minus" aria-label="Decrease quantity">-</button>
+                  <input type="number" value="1" min="1" max="10" aria-label="Quantity for Butter Chicken" title="Quantity">
+                  <button class="quantity-btn plus" aria-label="Increase quantity">+</button>
+                </div>
+                <button class="add-to-cart-btn" onclick="addToOrder('Butter Chicken', 350)">
+                  <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="menu-item" data-category="main-course">
+            <div class="menu-item-image">
+              <img src="https://media.istockphoto.com/id/2008142958/photo/veg-biryani-or-veg-pulav-fried-rice-indian-food-vegetable-biryani.webp?a=1&b=1&s=612x612&w=0&k=20&c=CyJz_w6NOl5dSDu1HOAzDDyKF5Arrv5BRF61XjnCYUw=" alt="Veg Biryani">
+              <div class="menu-item-overlay">
+                <button class="quick-view-btn">Quick View</button>
+              </div>
+            </div>
+            <div class="menu-item-content">
+              <h3>Veg Biryani</h3>
+              <p class="description">Aromatic basmati rice cooked with fresh vegetables and spices</p>
+              <div class="menu-item-footer">
+                <div class="price">₹200</div>
+                <div class="quantity-selector">
+                  <button class="quantity-btn minus" aria-label="Decrease quantity">-</button>
+                  <input type="number" value="1" min="1" max="10" aria-label="Quantity for Veg Biryani" title="Quantity">
+                  <button class="quantity-btn plus" aria-label="Increase quantity">+</button>
+                </div>
+                <button class="add-to-cart-btn" onclick="addToOrder('Veg Biryani', 200)">
+                  <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="menu-item" data-category="main-course">
+            <div class="menu-item-image">
+              <img src="https://images.unsplash.com/photo-1694849789325-914b71ab4075?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8bWFzYWxhJTIwZG9zYXxlbnwwfHwwfHx8MA%3D%3D" alt="Masala Dosa">
+              <div class="menu-item-overlay">
+                <button class="quick-view-btn">Quick View</button>
+              </div>
+            </div>
+            <div class="menu-item-content">
+              <h3>Masala Dosa</h3>
+              <p class="description">Crispy rice crepe filled with spiced potato masala</p>
+              <div class="menu-item-footer">
+                <div class="price">₹120</div>
+                <div class="quantity-selector">
+                  <button class="quantity-btn minus" aria-label="Decrease quantity">-</button>
+                  <input type="number" value="1" min="1" max="10" aria-label="Quantity for Masala Dosa" title="Quantity">
+                  <button class="quantity-btn plus" aria-label="Increase quantity">+</button>
+                </div>
+                <button class="add-to-cart-btn" onclick="addToOrder('Masala Dosa', 120)">
+                  <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+          <!-- Additional Main Course Dishes -->
+          <div class="menu-item" data-category="main-course">
+            <div class="menu-item-image">
+              <img src="https://media.istockphoto.com/id/1250399530/photo/vegetarian-palak-paneer.jpg?s=612x612&w=0&k=20&c=19u_RlhrEBnvrZx75xtj0-hYUnkm5rIIINkdNhdWIQI=" alt="Palak Paneer">
+              <div class="menu-item-overlay">
+                <button class="quick-view-btn">Quick View</button>
+              </div>
+            </div>
+            <div class="menu-item-content">
+              <h3>Palak Paneer</h3>
+              <p class="description">Cottage cheese cubes in creamy spinach gravy</p>
+              <div class="menu-item-footer">
+                <div class="price">₹280</div>
+                <div class="quantity-selector">
+                  <button class="quantity-btn minus" aria-label="Decrease quantity">-</button>
+                  <input type="number" value="1" min="1" max="10" aria-label="Quantity for Palak Paneer" title="Quantity">
+                  <button class="quantity-btn plus" aria-label="Increase quantity">+</button>
+                </div>
+                <button class="add-to-cart-btn" onclick="addToOrder('Palak Paneer', 280)">
+                  <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="menu-item" data-category="main-course">
+            <div class="menu-item-image">
+              <img src="https://media.istockphoto.com/id/1170374716/photo/dal-makhani-at-dark-background.jpg?s=612x612&w=0&k=20&c=-ImNo4YziZyF_0f2pdnqlWU1hmWUk0ujm40kGrLmyRk=" alt="Dal Makhani">
+              <div class="menu-item-overlay">
+                <button class="quick-view-btn">Quick View</button>
+              </div>
+            </div>
+            <div class="menu-item-content">
+              <h3>Dal Makhani</h3>
+              <p class="description">Slow-cooked black lentils with cream and butter</p>
+              <div class="menu-item-footer">
+                <div class="price">₹220</div>
+                <div class="quantity-selector">
+                  <button class="quantity-btn minus" aria-label="Decrease quantity">-</button>
+                  <input type="number" value="1" min="1" max="10" aria-label="Quantity for Dal Makhani" title="Quantity">
+                  <button class="quantity-btn plus" aria-label="Increase quantity">+</button>
+                </div>
+                <button class="add-to-cart-btn" onclick="addToOrder('Dal Makhani', 220)">
+                  <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="menu-item" data-category="main-course">
+            <div class="menu-item-image">
+              <img src="https://media.istockphoto.com/id/1266585088/photo/indian-food-kadai-paneer-served-with-dal-makhani-tandoori-or-papad-on-wooden-background.jpg?s=612x612&w=0&k=20&c=018pMoiY-sorBg-k9LQ8kddc1_L2iNYFemUO2yW4MjI=" alt="Kadai Paneer">
+              <div class="menu-item-overlay">
+                <button class="quick-view-btn">Quick View</button>
+              </div>
+            </div>
+            <div class="menu-item-content">
+              <h3>Kadai Paneer</h3>
+              <p class="description">Paneer cooked with bell peppers and kadai spices</p>
+              <div class="menu-item-footer">
+                <div class="price">₹320</div>
+                <div class="quantity-selector">
+                  <button class="quantity-btn minus" aria-label="Decrease quantity">-</button>
+                  <input type="number" value="1" min="1" max="10" aria-label="Quantity for Kadai Paneer" title="Quantity">
+                  <button class="quantity-btn plus" aria-label="Increase quantity">+</button>
+                </div>
+                <button class="add-to-cart-btn" onclick="addToOrder('Kadai Paneer', 320)">
+                  <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="menu-item" data-category="main-course">
+            <div class="menu-item-image">
+              <img src="https://media.istockphoto.com/id/1451460553/photo/rajma-chawal-an-indian-food.jpg?s=612x612&w=0&k=20&c=xJEch742fWCSwQR4VwHX0YHnXf0MbBFNziSSmz32-ww=" alt="Rajma Chawal">
+              <div class="menu-item-overlay">
+                <button class="quick-view-btn">Quick View</button>
+              </div>
+            </div>
+            <div class="menu-item-content">
+              <h3>Rajma Chawal</h3>
+              <p class="description">Red kidney beans curry served with steamed rice</p>
+              <div class="menu-item-footer">
+                <div class="price">₹180</div>
+                <div class="quantity-selector">
+                  <button class="quantity-btn minus" aria-label="Decrease quantity">-</button>
+                  <input type="number" value="1" min="1" max="10" aria-label="Quantity for Rajma Chawal" title="Quantity">
+                  <button class="quantity-btn plus" aria-label="Increase quantity">+</button>
+                </div>
+                <button class="add-to-cart-btn" onclick="addToOrder('Rajma Chawal', 180)">
+                  <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="menu-item" data-category="main-course">
+            <div class="menu-item-image">
+              <img src="https://media.istockphoto.com/id/1219174110/photo/malai-kofta-curry-in-black-bowl-at-dark-slate-background-malai-kofta-is-indian-cuisine-dish.jpg?s=612x612&w=0&k=20&c=YBusjVmB35Q0AAFuMs48KRLNgnDQuL1dONJ0EBYwS9M=" alt="Malai Kofta">
+              <div class="menu-item-overlay">
+                <button class="quick-view-btn">Quick View</button>
+              </div>
+            </div>
+            <div class="menu-item-content">
+              <h3>Malai Kofta</h3>
+              <p class="description">Vegetable dumplings in rich creamy gravy</p>
+              <div class="menu-item-footer">
+                <div class="price">₹260</div>
+                <div class="quantity-selector">
+                  <button class="quantity-btn minus" aria-label="Decrease quantity">-</button>
+                  <input type="number" value="1" min="1" max="10" aria-label="Quantity for Malai Kofta" title="Quantity">
+                  <button class="quantity-btn plus" aria-label="Increase quantity">+</button>
+                </div>
+                <button class="add-to-cart-btn" onclick="addToOrder('Malai Kofta', 260)">
+                  <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="menu-item" data-category="main-course">
+            <div class="menu-item-image">
+              <img src="https://media.istockphoto.com/id/495188382/photo/indian-pulav-vegetable-rice-veg-biryani-basmati-rice.jpg?s=612x612&w=0&k=20&c=KQUBQt3PY-9IF31C0gvjrLFb9jZvp5mmLG6Vcxe1e7Q=" alt="Pulao">
+              <div class="menu-item-overlay">
+                <button class="quick-view-btn">Quick View</button>
+              </div>
+            </div>
+            <div class="menu-item-content">
+              <h3>Veg Pulao</h3>
+              <p class="description">Fragrant rice cooked with vegetables and aromatic spices</p>
+              <div class="menu-item-footer">
+                <div class="price">₹160</div>
+                <div class="quantity-selector">
+                  <button class="quantity-btn minus" aria-label="Decrease quantity">-</button>
+                  <input type="number" value="1" min="1" max="10" aria-label="Quantity for Veg Pulao" title="Quantity">
+                  <button class="quantity-btn plus" aria-label="Increase quantity">+</button>
+                </div>
+                <button class="add-to-cart-btn" onclick="addToOrder('Veg Pulao', 160)">
+                  <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+          <!-- Drinks -->
+          <div class="menu-item" data-category="drinks">
+            <div class="menu-item-image">
+              <img src="https://images.unsplash.com/photo-1623065422902-30a2d299bbe4?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8bWFuZ28lMjBsYXNzaXxlbnwwfHwwfHx8MA%3D%3D" alt="Mango Lassi">
+              <div class="menu-item-overlay">
+                <button class="quick-view-btn">Quick View</button>
+              </div>
+            </div>
+            <div class="menu-item-content">
+              <h3>Mango Lassi</h3>
+              <p class="description">Sweet yogurt drink with fresh mango pulp</p>
+              <div class="menu-item-footer">
+                <div class="price">₹120</div>
+                <div class="quantity-selector">
+                  <button class="quantity-btn minus" aria-label="Decrease quantity">-</button>
+                  <input type="number" value="1" min="1" max="10" aria-label="Quantity for Mango Lassi" title="Quantity">
+                  <button class="quantity-btn plus" aria-label="Increase quantity">+</button>
+                </div>
+                <button class="add-to-cart-btn" onclick="addToOrder('Mango Lassi', 120)">
+                  <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="menu-item" data-category="drinks">
+            <div class="menu-item-image">
+              <img src="https://media.istockphoto.com/id/1336601313/photo/top-view-of-indian-herbal-masala-chai-or-traditional-beverage-tea-with-milk-and-spices-kerala.webp?a=1&b=1&s=612x612&w=0&k=20&c=MbKwu6EcL6HdYiE-yVYC6th6VW1p48fXxnun13yQw6E=" alt="Masala Chai">
+              <div class="menu-item-overlay">
+                <button class="quick-view-btn">Quick View</button>
+              </div>
+            </div>
+            <div class="menu-item-content">
+              <h3>Masala Chai</h3>
+              <p class="description">Traditional Indian spiced tea with milk</p>
+              <div class="menu-item-footer">
+                <div class="price">₹60</div>
+                <div class="quantity-selector">
+                  <button class="quantity-btn minus" aria-label="Decrease quantity">-</button>
+                  <input type="number" value="1" min="1" max="10" aria-label="Quantity for Masala Chai" title="Quantity">
+                  <button class="quantity-btn plus" aria-label="Increase quantity">+</button>
+                </div>
+                <button class="add-to-cart-btn" onclick="addToOrder('Masala Chai', 60)">
+                  <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="menu-item" data-category="drinks">
+            <div class="menu-item-image">
+              <img src="https://media.istockphoto.com/id/517569786/photo/basil-lemonade-in-glass.webp?a=1&b=1&s=612x612&w=0&k=20&c=_Nzqh91-FSlcOwuk2Zq2xt838Bs2w1XOTEmYKCg1W8U=" alt="Sweet Lime Soda">
+              <div class="menu-item-overlay">
+                <button class="quick-view-btn">Quick View</button>
+              </div>
+            </div>
+            <div class="menu-item-content">
+              <h3>Sweet Lime Soda</h3>
+              <p class="description">Refreshing soda with fresh lime juice and sugar</p>
+              <div class="menu-item-footer">
+                <div class="price">₹80</div>
+                <div class="quantity-selector">
+                  <button class="quantity-btn minus" aria-label="Decrease quantity">-</button>
+                  <input type="number" value="1" min="1" max="10" aria-label="Quantity for Sweet Lime Soda" title="Quantity">
+                  <button class="quantity-btn plus" aria-label="Increase quantity">+</button>
+                </div>
+                <button class="add-to-cart-btn" onclick="addToOrder('Sweet Lime Soda', 80)">
+                  <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+          <!-- Additional Drinks -->
+          <div class="menu-item" data-category="drinks">
+            <div class="menu-item-image">
+              <img src="https://media.istockphoto.com/id/499515902/photo/rose-lassi.jpg?s=612x612&w=0&k=20&c=pc1QnC0rtM-cewHLz5oMdizhnffKEoz2vPLjQmspQsA=" alt="Rose Lassi">
+              <div class="menu-item-overlay">
+                <button class="quick-view-btn">Quick View</button>
+              </div>
+            </div>
+            <div class="menu-item-content">
+              <h3>Rose Lassi</h3>
+              <p class="description">Refreshing yogurt drink flavored with rose essence</p>
+              <div class="menu-item-footer">
+                <div class="price">₹100</div>
+                <div class="quantity-selector">
+                  <button class="quantity-btn minus" aria-label="Decrease quantity">-</button>
+                  <input type="number" value="1" min="1" max="10" aria-label="Quantity for Rose Lassi" title="Quantity">
+                  <button class="quantity-btn plus" aria-label="Increase quantity">+</button>
+                </div>
+                <button class="add-to-cart-btn" onclick="addToOrder('Rose Lassi', 100)">
+                  <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="menu-item" data-category="drinks">
+            <div class="menu-item-image">
+              <img src="https://media.istockphoto.com/id/1469838059/photo/kesariya-thandai-or-kesaria-sardai-traditional-indian-sweetened-refreshing-milk-flavored.jpg?s=612x612&w=0&k=20&c=oRMohlwB-LfERg0UreDnR3e3c7e3_jZ5onajb2UlQIU=" alt="Thandai">
+              <div class="menu-item-overlay">
+                <button class="quick-view-btn">Quick View</button>
+              </div>
+            </div>
+            <div class="menu-item-content">
+              <h3>Thandai</h3>
+              <p class="description">Traditional cold drink with nuts, saffron, and rose petals</p>
+              <div class="menu-item-footer">
+                <div class="price">₹150</div>
+                <div class="quantity-selector">
+                  <button class="quantity-btn minus" aria-label="Decrease quantity">-</button>
+                  <input type="number" value="1" min="1" max="10" aria-label="Quantity for Thandai" title="Quantity">
+                  <button class="quantity-btn plus" aria-label="Increase quantity">+</button>
+                </div>
+                <button class="add-to-cart-btn" onclick="addToOrder('Thandai', 150)">
+                  <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="menu-item" data-category="drinks">
+            <div class="menu-item-image">
+              <img src="https://media.istockphoto.com/id/1455349022/photo/south-indian-filter-coffee.jpg?s=612x612&w=0&k=20&c=nm4yb0JYQ5b8vZ3ts0rO5uPkteiZropKxKrSszvv81o=" alt="Filter Coffee">
+              <div class="menu-item-overlay">
+                <button class="quick-view-btn">Quick View</button>
+              </div>
+            </div>
+            <div class="menu-item-content">
+              <h3>Filter Coffee</h3>
+              <p class="description">South Indian style coffee with milk and sugar</p>
+              <div class="menu-item-footer">
+                <div class="price">₹70</div>
+                <div class="quantity-selector">
+                  <button class="quantity-btn minus" aria-label="Decrease quantity">-</button>
+                  <input type="number" value="1" min="1" max="10" aria-label="Quantity for Filter Coffee" title="Quantity">
+                  <button class="quantity-btn plus" aria-label="Increase quantity">+</button>
+                </div>
+                <button class="add-to-cart-btn" onclick="addToOrder('Filter Coffee', 70)">
+                  <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="menu-item" data-category="drinks">
+            <div class="menu-item-image">
+              <img src="https://media.istockphoto.com/id/1268417648/photo/nimbu-paani-or-shikanji-is-a-popular-cold-drink-from-india.jpg?s=612x612&w=0&k=20&c=HBeCp0vFrqG-ns-3NjFVoHOODf0TdMxJgK4wT1Q8Gtk=" alt="Nimbu Pani">
+              <div class="menu-item-overlay">
+                <button class="quick-view-btn">Quick View</button>
+              </div>
+            </div>
+            <div class="menu-item-content">
+              <h3>Nimbu Pani</h3>
+              <p class="description">Refreshing lemon water with salt and spices</p>
+              <div class="menu-item-footer">
+                <div class="price">₹50</div>
+                <div class="quantity-selector">
+                  <button class="quantity-btn minus" aria-label="Decrease quantity">-</button>
+                  <input type="number" value="1" min="1" max="10" aria-label="Quantity for Nimbu Pani" title="Quantity">
+                  <button class="quantity-btn plus" aria-label="Increase quantity">+</button>
+                </div>
+                <button class="add-to-cart-btn" onclick="addToOrder('Nimbu Pani', 50)">
+                  <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="menu-item" data-category="drinks">
+            <div class="menu-item-image">
+              <img src="https://media.istockphoto.com/id/1460608842/photo/kesar-badam-thandai-prepared-with-fennel-seeds-dry-fruits-cardamom-bhang-badam-kaju-pista.jpg?s=612x612&w=0&k=20&c=K0l6n_gGVSKgyvzlpd9TULTGswSscp7W6gc4XjxL3j0=" alt="Badam Milk">
+              <div class="menu-item-overlay">
+                <button class="quick-view-btn">Quick View</button>
+              </div>
+            </div>
+            <div class="menu-item-content">
+              <h3>Badam Milk</h3>
+              <p class="description">Almond milk with saffron and cardamom</p>
+              <div class="menu-item-footer">
+                <div class="price">₹130</div>
+                <div class="quantity-selector">
+                  <button class="quantity-btn minus" aria-label="Decrease quantity">-</button>
+                  <input type="number" value="1" min="1" max="10" aria-label="Quantity for Badam Milk" title="Quantity">
+                  <button class="quantity-btn plus" aria-label="Increase quantity">+</button>
+                </div>
+                <button class="add-to-cart-btn" onclick="addToOrder('Badam Milk', 130)">
+                  <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+          <!-- Desserts -->
+          <div class="menu-item" data-category="desserts">
+            <div class="menu-item-image">
+              <img src="https://media.istockphoto.com/id/1188000786/photo/gulab-jamun-in-bowl-on-wooden-background-indian-dessert-or-sweet-dish.webp?a=1&b=1&s=612x612&w=0&k=20&c=4kVDa_BP4pypOSvfDSL2mmLNO3SYdoAs1VG-qi4WAtI=" alt="Gulab Jamun">
+              <div class="menu-item-overlay">
+                <button class="quick-view-btn">Quick View</button>
+              </div>
+            </div>
+            <div class="menu-item-content">
+              <h3>Gulab Jamun</h3>
+              <p class="description">Sweet milk-solid balls soaked in rose-flavored sugar syrup</p>
+              <div class="menu-item-footer">
+                <div class="price">₹180</div>
+                <div class="quantity-selector">
+                  <button class="quantity-btn minus" aria-label="Decrease quantity">-</button>
+                  <input type="number" value="1" min="1" max="10" aria-label="Quantity for Gulab Jamun" title="Quantity">
+                  <button class="quantity-btn plus" aria-label="Increase quantity">+</button>
+                </div>
+                <button class="add-to-cart-btn" onclick="addToOrder('Gulab Jamun', 180)">
+                  <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="menu-item" data-category="desserts">
+            <div class="menu-item-image">
+              <img src="https://media.istockphoto.com/id/515853026/photo/traditional-rasmalai-or-ras-malai-indian-dessert-bengali-sweet.webp?a=1&b=1&s=612x612&w=0&k=20&c=M_bkgtt4nYVBSvX5RrWxjG-y07gOvCyFH4x9aiQOVZo=" alt="Ras Malai">
+              <div class="menu-item-overlay">
+                <button class="quick-view-btn">Quick View</button>
+              </div>
+            </div>
+            <div class="menu-item-content">
+              <h3>Ras Malai</h3>
+              <p class="description">Soft cheese dumplings in sweetened milk, flavored with cardamom</p>
+              <div class="menu-item-footer">
+                <div class="price">₹160</div>
+                <div class="quantity-selector">
+                  <button class="quantity-btn minus" aria-label="Decrease quantity">-</button>
+                  <input type="number" value="1" min="1" max="10" aria-label="Quantity for Ras Malai" title="Quantity">
+                  <button class="quantity-btn plus" aria-label="Increase quantity">+</button>
+                </div>
+                <button class="add-to-cart-btn" onclick="addToOrder('Ras Malai', 160)">
+                  <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="menu-item" data-category="desserts">
+            <div class="menu-item-image">
+              <img src="https://media.istockphoto.com/id/657072054/photo/rajwari-or-rajwadi-sweet-kesar-badam-pista-kulfi-or-ice-cream-candy.webp?a=1&b=1&s=612x612&w=0&k=20&c=f1j5gZZ4J1W6eL8zSvEZb2Y2ndKLCfqsDpF72MXR0dE=" alt="Kulfi">
+              <div class="menu-item-overlay">
+                <button class="quick-view-btn">Quick View</button>
+              </div>
+            </div>
+            <div class="menu-item-content">
+              <h3>Kulfi</h3>
+              <p class="description">Traditional Indian ice cream made with thickened milk and nuts</p>
+              <div class="menu-item-footer">
+                <div class="price">₹100</div>
+                <div class="quantity-selector">
+                  <button class="quantity-btn minus" aria-label="Decrease quantity">-</button>
+                  <input type="number" value="1" min="1" max="10" aria-label="Quantity for Kulfi" title="Quantity">
+                  <button class="quantity-btn plus" aria-label="Increase quantity">+</button>
+                </div>
+                <button class="add-to-cart-btn" onclick="addToOrder('Kulfi', 100)">
+                  <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+          <!-- Additional Desserts -->
+          <div class="menu-item" data-category="desserts">
+            <div class="menu-item-image">
+              <img src="https://media.istockphoto.com/id/1283542929/photo/indian-rasgulla-or-dry-rosogulla-dessert-sweet-served-in-a-bowl.jpg?s=612x612&w=0&k=20&c=VjUYmCNN1RP_IJ1k6aFRmHBFt9KEcpg5-3T948JfVAY=" alt="Rasgulla">
+              <div class="menu-item-overlay">
+                <button class="quick-view-btn">Quick View</button>
+              </div>
+            </div>
+            <div class="menu-item-content">
+              <h3>Rasgulla</h3>
+              <p class="description">Soft cottage cheese balls soaked in sugar syrup</p>
+              <div class="menu-item-footer">
+                <div class="price">₹120</div>
+                <div class="quantity-selector">
+                  <button class="quantity-btn minus" aria-label="Decrease quantity">-</button>
+                  <input type="number" value="1" min="1" max="10" aria-label="Quantity for Rasgulla" title="Quantity">
+                  <button class="quantity-btn plus" aria-label="Increase quantity">+</button>
+                </div>
+                <button class="add-to-cart-btn" onclick="addToOrder('Rasgulla', 120)">
+                  <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="menu-item" data-category="desserts">
+            <div class="menu-item-image">
+              <img src="https://media.istockphoto.com/id/1453451851/photo/gajar-ka-halwa-is-a-delicious-carrot-based-sweet-dessert-pudding-from-punjab-india-served-in.jpg?s=612x612&w=0&k=20&c=pGbooNrC6Rhc00WAVdtZCUCtFrWNvA6fAle__-p2gMY=" alt="Gajar Ka Halwa">
+              <div class="menu-item-overlay">
+                <button class="quick-view-btn">Quick View</button>
+              </div>
+            </div>
+            <div class="menu-item-content">
+              <h3>Gajar Ka Halwa</h3>
+              <p class="description">Carrot pudding cooked with milk, sugar, and nuts</p>
+              <div class="menu-item-footer">
+                <div class="price">₹160</div>
+                <div class="quantity-selector">
+                  <button class="quantity-btn minus" aria-label="Decrease quantity">-</button>
+                  <input type="number" value="1" min="1" max="10" aria-label="Quantity for Gajar Ka Halwa" title="Quantity">
+                  <button class="quantity-btn plus" aria-label="Increase quantity">+</button>
+                </div>
+                <button class="add-to-cart-btn" onclick="addToOrder('Gajar Ka Halwa', 160)">
+                  <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="menu-item" data-category="desserts">
+            <div class="menu-item-image">
+              <img src="https://media.istockphoto.com/id/1453999382/photo/jhangore-ki-kheer.jpg?s=612x612&w=0&k=20&c=AxGYedan3PMDvHbvilfvpJsvJ5UDwC7n44SQvxXhzvg=" alt="Kheer">
+              <div class="menu-item-overlay">
+                <button class="quick-view-btn">Quick View</button>
+              </div>
+            </div>
+            <div class="menu-item-content">
+              <h3>Kheer</h3>
+              <p class="description">Rice pudding with milk, sugar, and cardamom</p>
+              <div class="menu-item-footer">
+                <div class="price">₹140</div>
+                <div class="quantity-selector">
+                  <button class="quantity-btn minus" aria-label="Decrease quantity">-</button>
+                  <input type="number" value="1" min="1" max="10" aria-label="Quantity for Kheer" title="Quantity">
+                  <button class="quantity-btn plus" aria-label="Increase quantity">+</button>
+                </div>
+                <button class="add-to-cart-btn" onclick="addToOrder('Kheer', 140)">
+                  <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="menu-item" data-category="desserts">
+            <div class="menu-item-image">
+              <img src="https://media.istockphoto.com/id/982302046/photo/rava-ladoo-or-semolina-laddu-with-cashew-nut-topping-popular-festival-food-from-india-served.jpg?s=612x612&w=0&k=20&c=zie1qpVL8Ye7vVNtIArRWBCi4dT_UVrl5d3x2c0gisk=" alt="Besan Ladoo">
+              <div class="menu-item-overlay">
+                <button class="quick-view-btn">Quick View</button>
+              </div>
+            </div>
+            <div class="menu-item-content">
+              <h3>Besan Ladoo</h3>
+              <p class="description">Gram flour sweet balls with ghee and sugar</p>
+              <div class="menu-item-footer">
+                <div class="price">₹90</div>
+                <div class="quantity-selector">
+                  <button class="quantity-btn minus" aria-label="Decrease quantity">-</button>
+                  <input type="number" value="1" min="1" max="10" aria-label="Quantity for Besan Ladoo" title="Quantity">
+                  <button class="quantity-btn plus" aria-label="Increase quantity">+</button>
+                </div>
+                <button class="add-to-cart-btn" onclick="addToOrder('Besan Ladoo', 90)">
+                  <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="menu-item" data-category="desserts">
+            <div class="menu-item-image">
+              <img src="https://media.istockphoto.com/id/1406502895/photo/shahi-tukra-or-double-meetha-served-in-dish-isolated-on-dark-background-top-view.jpg?s=612x612&w=0&k=20&c=GCPbUNTDo1YuJkcwxdrcPfnH7PFr5G9rBEXzg1E7qnI=" alt="Shahi Tukda">
+              <div class="menu-item-overlay">
+                <button class="quick-view-btn">Quick View</button>
+              </div>
+            </div>
+            <div class="menu-item-content">
+              <h3>Shahi Tukda</h3>
+              <p class="description">Bread pudding with thickened milk and nuts</p>
+              <div class="menu-item-footer">
+                <div class="price">₹180</div>
+                <div class="quantity-selector">
+                  <button class="quantity-btn minus" aria-label="Decrease quantity">-</button>
+                  <input type="number" value="1" min="1" max="10" aria-label="Quantity for Shahi Tukda" title="Quantity">
+                  <button class="quantity-btn plus" aria-label="Increase quantity">+</button>
+                </div>
+                <button class="add-to-cart-btn" onclick="addToOrder('Shahi Tukda', 180)">
+                  <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+      <footer>
+        <div class="footer-content">
+          <div class="footer-section contact-info">
+            <h4>Contact Us</h4>
+            <p>Delicious Bites Restaurant</p>
+            <p>123 Main Street, Your City</p>
+            <p>Phone: +91 98765 43210</p>
+            <p>Email: info@deliciousbites.com</p>
+          </div>
+          <div class="footer-section quick-links">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="menu.html">Menu</a></li>
+              <li><a href="about.html">About</a></li>
+              <li><a href="contact.html">Contact</a></li>
+              <li><a href="profile.html">Profile</a></li>
+              <li><a href="track_order.html">Track order</a></li>
+            </ul>
+          </div>
+          <div class="footer-section social-media">
+            <h4>Follow Us</h4>
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          </div>
+          <div class="footer-section hours">
+            <h4>Opening Hours</h4>
+            <p>Mon-Sun: 10:00 AM - 11:00 PM</p>
+          </div>
+        </div>
+        <p>&copy; 2024 Delicious Bites. All rights reserved.</p>
+      </footer>
+      <script src="script.js"></script>
+      <script src="chat-widget.js"></script>
+    </body>
+</html>

@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <title>My Orders - Delicious Bites Restaurant</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .orders-container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    .orders-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    .orders-header h2 {
+      color: var(--text-primary);
+      font-size: 2rem;
+    }
+
+    .order-filters {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .filter-btn {
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 8px;
+      background-color: var(--bg-tertiary);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 1px solid var(--border-color);
+    }
+
+    .filter-btn.active {
+      background-color: var(--accent-primary);
+      color: var(--bg-secondary);
+    }
+
+    .order-card {
+      background: var(--bg-secondary);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px var(--shadow-light);
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+    }
+
+    .order-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem;
+      background-color: var(--bg-tertiary);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .order-id {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .order-date {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .order-status {
+      padding: 0.5rem 1rem;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .status-preparing {
+      background-color: var(--bg-tertiary);
+      color: var(--accent-primary);
+      border: 1px solid var(--accent-primary);
+    }
+
+    .status-ready {
+      background-color: var(--bg-tertiary);
+      color: var(--info-color);
+      border: 1px solid var(--info-color);
+    }
+
+    .status-delivered {
+      background-color: var(--bg-tertiary);
+      color: var(--success-color);
+      border: 1px solid var(--success-color);
+    }
+
+    .status-cancelled {
+      background-color: var(--bg-tertiary);
+      color: var(--error-color);
+      border: 1px solid var(--error-color);
+    }
+
+    .order-content {
+      padding: 1rem;
+    }
+
+    .order-items {
+      margin-bottom: 1rem;
+    }
+
+    .order-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .item-details {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .item-image {
+      width: 60px;
+      height: 60px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    .item-info h4 {
+      margin: 0;
+      color: var(--text-primary);
+    }
+
+    .item-quantity {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .item-price {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .order-details {
+      margin-top: 1rem;
+      padding: 1rem;
+      background-color: var(--bg-tertiary);
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+    }
+
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .detail-row:last-child {
+      border-bottom: none;
+    }
+
+    .detail-label {
+      font-weight: 500;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .detail-value {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .order-summary {
+      display: flex;
+      justify-content: space-between;
+      padding: 1rem;
+      background-color: var(--bg-tertiary);
+      border-top: 1px solid var(--border-color);
+    }
+
+    .order-total {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .order-actions {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .action-btn {
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+
+    .track-btn {
+      background-color: var(--accent-primary);
+      color: var(--bg-secondary);
+    }
+
+    .track-btn:hover {
+      background-color: var(--button-hover);
+      transform: translateY(-1px);
+    }
+
+    .reorder-btn {
+      background-color: var(--bg-tertiary);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+    }
+
+    .reorder-btn:hover {
+      background-color: var(--border-color);
+    }
+
+    .empty-orders {
+      text-align: center;
+      padding: 3rem;
+      color: var(--text-secondary);
+    }
+
+    .empty-orders i {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+      color: var(--text-muted);
+    }
+
+    .empty-orders p {
+      margin-bottom: 1rem;
+    }
+
+    .browse-menu-btn {
+      display: inline-block;
+      padding: 0.8rem 1.5rem;
+      background-color: #ff6b6b;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .browse-menu-btn:hover {
+      background-color: #ff5252;
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 768px) {
+      .orders-header {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: flex-start;
+      }
+
+      .order-filters {
+        flex-wrap: wrap;
+      }
+
+      .order-header {
+        flex-direction: column;
+        gap: 0.5rem;
+        align-items: flex-start;
+      }
+
+      .order-summary {
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .order-actions {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="nav-brand">
+        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=50&q=80" alt="Restaurant Logo" class="logo">
+        <h1>Delicious Bites</h1>
+      </div>
+      <button class="mobile-menu-btn" aria-label="Toggle mobile menu">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div class="nav-container">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="track_order.html">Track Order</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+            <i class="fas fa-moon"></i>
+          </button>
+          <div class="cart-icon">
+            <a href="cart.html" class="cart-icon">
+              <i class="fas fa-shopping-cart"></i>
+              <span class="cart-count">0</span>
+            </a>
+          </div>
+          <div class="user-profile">
+            <i class="fas fa-user-circle"></i>
+            <div class="dropdown-content" id="userDropdown">
+              <!-- Guest User Options (shown when not logged in) -->
+              <div class="guest-options">
+                <a href="login.html">Login</a>
+                <a href="signup.html">Sign Up</a>
+              </div>
+              <!-- Logged In User Options (shown when logged in) -->
+              <div class="logged-in-options" style="display: none;">
+                <div class="user-info">
+                  <span class="user-name">Welcome!</span>
+                  <span class="user-email"></span>
+                </div>
+                <a href="profile.html">My Profile</a>
+                <a href="orders.html" class="active">My Orders</a>
+                <a href="#" id="logoutBtn">Logout</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="orders-container">
+    <div class="orders-header">
+      <h2>My Orders</h2>
+      <div class="order-filters">
+        <button class="filter-btn active" data-filter="all">All Orders</button>
+        <button class="filter-btn" data-filter="preparing">Preparing</button>
+        <button class="filter-btn" data-filter="ready">Ready</button>
+        <button class="filter-btn" data-filter="delivered">Delivered</button>
+      </div>
+    </div>
+
+    <div id="ordersList">
+      <!-- Orders will be dynamically added here -->
+    </div>
+
+    <div id="emptyOrders" class="empty-orders" style="display: none;">
+      <i class="fas fa-shopping-bag"></i>
+      <p>You haven't placed any orders yet</p>
+      <a href="menu.html" class="browse-menu-btn">Browse Menu</a>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section contact-info">
+        <h4>Contact Us</h4>
+        <p>Delicious Bites Restaurant</p>
+        <p>123 Main Street, Your City</p>
+        <p>Phone: +91 98765 43210</p>
+        <p>Email: info@deliciousbites.com</p>
+      </div>
+      <div class="footer-section quick-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="profile.html">Profile</a></li>
+          <li><a href="track_order.html">Track Order</a></li>
+        </ul>
+      </div>
+      <div class="footer-section social-media">
+        <h4>Follow Us</h4>
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+      </div>
+      <div class="footer-section hours">
+        <h4>Opening Hours</h4>
+        <p>Mon-Sun: 10:00 AM - 11:00 PM</p>
+      </div>
+    </div>
+    <p>&copy; 2024 Delicious Bites. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="orders.js"></script>
+</body>
+</html>

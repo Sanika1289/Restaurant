@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <title>Sign Up - Delicious Bites Restaurant</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .signup-container {
+      max-width: 500px;
+      margin: 4rem auto;
+      padding: 2rem;
+      background: var(--bg-secondary);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px var(--shadow-light);
+      border: 1px solid var(--border-color);
+    }
+
+    .signup-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .signup-header h2 {
+      color: var(--text-primary);
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .signup-header p {
+      color: var(--text-secondary);
+      font-size: 1rem;
+    }
+
+    .signup-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .form-group label {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .form-group input {
+      padding: 0.8rem 1rem;
+      border: 2px solid var(--border-color);
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      background: var(--input-bg);
+      color: var(--text-primary);
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
+    }
+
+    .form-group input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .terms-checkbox {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .terms-checkbox input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      margin-top: 0.2rem;
+      accent-color: var(--accent-primary);
+    }
+
+    .terms-checkbox a {
+      color: var(--accent-primary);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .terms-checkbox a:hover {
+      color: var(--button-hover);
+    }
+
+    .signup-button {
+      background-color: var(--accent-primary);
+      color: var(--bg-secondary);
+      padding: 1rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .signup-button:hover {
+      background-color: var(--button-hover);
+      transform: translateY(-2px);
+    }
+
+    .social-signup {
+      margin-top: 2rem;
+      text-align: center;
+    }
+
+    .social-signup p {
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+      position: relative;
+    }
+
+    .social-signup p::before,
+    .social-signup p::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 30%;
+      height: 1px;
+      background-color: var(--border-color);
+    }
+
+    .social-signup p::before {
+      left: 0;
+    }
+
+    .social-signup p::after {
+      right: 0;
+    }
+
+    .social-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .social-button {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--border-color);
+      color: var(--text-primary);
+      transition: all 0.3s ease;
+      background: var(--bg-secondary);
+    }
+
+    .social-button:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+      transform: translateY(-2px);
+    }
+
+    .login-link {
+      text-align: center;
+      margin-top: 2rem;
+      color: var(--text-secondary);
+    }
+
+    .login-link a {
+      color: var(--accent-primary);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .login-link a:hover {
+      color: var(--button-hover);
+    }
+
+    .password-requirements {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-top: 0.5rem;
+    }
+
+    .password-requirements ul {
+      list-style: none;
+      padding-left: 0;
+      margin-top: 0.5rem;
+    }
+
+    .password-requirements li {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .password-requirements li.valid {
+      color: var(--success-color);
+    }
+
+    .password-requirements li.invalid {
+      color: var(--error-color);
+    }
+
+    @media (max-width: 768px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="nav-brand">
+        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=50&q=80" alt="Restaurant Logo" class="logo">
+        <h1>Delicious Bites</h1>
+      </div>
+      <button class="mobile-menu-btn" aria-label="Toggle mobile menu">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div class="nav-container">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="track_order.html">Track Order</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+            <i class="fas fa-moon"></i>
+          </button>
+          <div class="cart-icon">
+            <a href="cart.html" class="cart-icon">
+              <i class="fas fa-shopping-cart"></i>
+              <span class="cart-count">0</span>
+            </a>
+          </div>
+          <div class="user-profile">
+            <i class="fas fa-user-circle"></i>
+            <div class="dropdown-content">
+              <a href="login.html">Login</a>
+              <a href="signup.html" class="active">Sign Up</a>
+              <a href="profile.html">My Profile</a>
+              <a href="orders.html">My Orders</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="signup-container">
+      <div class="signup-header">
+        <h2>Create Account</h2>
+        <p>Join us for the best dining experience</p>
+      </div>
+
+      <form class="signup-form" id="signupForm">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="Enter your email" required>
+        </div>
+
+        <div class="form-group">
+          <label for="mobile">Mobile Number</label>
+          <input type="tel" id="mobile" name="mobile" placeholder="Enter your mobile number" required>
+          <div class="mobile-validation" style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.25rem;">
+            Format: 10-digit number (e.g., 9876543210)
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="Enter your password" required>
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Confirm Password</label>
+          <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm your password" required>
+        </div>
+
+        <!-- Error and Success Messages -->
+        <div id="errorMessage" class="message error-message" style="display: none;"></div>
+        <div id="successMessage" class="message success-message" style="display: none;"></div>
+
+        <div class="terms-checkbox">
+          <input type="checkbox" id="terms" name="terms" required>
+          <label for="terms">
+            I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+          </label>
+        </div>
+
+        <button type="submit" class="signup-button">Create Account</button>
+      </form>
+
+      <div class="social-signup">
+        <p>Or sign up with</p>
+        <div class="social-buttons">
+          <a href="#" class="social-button">
+            <i class="fab fa-google"></i>
+          </a>
+          <a href="#" class="social-button">
+            <i class="fab fa-facebook-f"></i>
+          </a>
+          <a href="#" class="social-button">
+            <i class="fab fa-apple"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="login-link">
+        Already have an account? <a href="login.html">Login</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section contact-info">
+        <h4>Contact Us</h4>
+        <p>Delicious Bites Restaurant</p>
+        <p>123 Main Street, Your City</p>
+        <p>Phone: +91 98765 43210</p>
+        <p>Email: info@deliciousbites.com</p>
+      </div>
+      <div class="footer-section quick-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="profile.html">Profile</a></li>
+          <li><a href="track_order.html">Track Order</a></li>
+        </ul>
+      </div>
+      <div class="footer-section social-media">
+        <h4>Follow Us</h4>
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+      </div>
+      <div class="footer-section hours">
+        <h4>Opening Hours</h4>
+        <p>Mon-Sun: 10:00 AM - 11:00 PM</p>
+      </div>
+    </div>
+    <p>&copy; 2024 Delicious Bites. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="signup.js"></script>
+  <script src="chat-widget.js"></script>
+</body>
+</html>

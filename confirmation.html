@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <title>Order Confirmation - Delicious Bites Restaurant</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="nav-brand">
+        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=50&q=80" alt="Restaurant Logo" class="logo">
+        <h1>Delicious Bites</h1>
+      </div>
+      <button class="mobile-menu-btn" aria-label="Toggle mobile menu">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div class="nav-container">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="track_order.html">Track Order</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+            <i class="fas fa-moon"></i>
+          </button>
+          <div class="cart-icon">
+            <a href="cart.html" class="cart-icon">
+              <i class="fas fa-shopping-cart"></i>
+              <span class="cart-count">0</span>
+            </a>
+          </div>
+          <div class="user-profile">
+            <i class="fas fa-user-circle"></i>
+            <div class="dropdown-content">
+              <a href="login.html">Login</a>
+              <a href="signup.html">Sign Up</a>
+              <a href="profile.html">My Profile</a>
+              <a href="orders.html">My Orders</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="confirmation-page">
+    <div class="confirmation-container">
+      <div class="confirmation-header">
+        <div class="success-icon">
+          <i class="fas fa-check-circle"></i>
+        </div>
+        <h1>Order Confirmed!</h1>
+        <p class="thank-you">Thank you for your order</p>
+      </div>
+
+      <div class="action-buttons" style="display: flex; gap: 1rem; justify-content: center; margin: 2rem 0;">
+        <a href="index.html" class="btn btn-secondary">
+          <i class="fas fa-home"></i> Back to Home
+        </a>
+        <a href="track_order.html" class="btn btn-primary">
+          <i class="fas fa-map-marker-alt"></i> Order Tracking
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section contact-info">
+        <h4>Contact Us</h4>
+        <p>Delicious Bites Restaurant</p>
+        <p>123 Main Street, Your City</p>
+        <p>Phone: +91 98765 43210</p>
+        <p>Email: info@deliciousbites.com</p>
+      </div>
+      <div class="footer-section quick-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="profile.html">Profile</a></li>
+          <li><a href="track_order.html">Track Order</a></li>
+        </ul>
+      </div>
+      <div class="footer-section social-media">
+        <h4>Follow Us</h4>
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+      </div>
+      <div class="footer-section hours">
+        <h4>Opening Hours</h4>
+        <p>Mon-Sun: 10:00 AM - 11:00 PM</p>
+      </div>
+    </div>
+    <p>&copy; 2024 Delicious Bites. All rights reserved.</p>
+  </footer>
+  <script src="script.js"></script>
+  <script src="confirmation.js"></script>
+</body>
+</html>

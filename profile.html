@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <title>My Profile - Delicious Bites</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    body {
+      background: var(--bg-primary);
+    }
+    .profile-container {
+      max-width: 900px;
+      margin: 2rem auto;
+      background: var(--bg-secondary);
+      border-radius: 12px;
+      box-shadow: 0 2px 16px var(--shadow-light);
+      padding: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      border: 1px solid var(--border-color);
+    }
+    .profile-info, .profile-orders, .profile-addresses {
+      flex: 1 1 250px;
+      min-width: 250px;
+    }
+    .profile-info h2, .profile-orders h2, .profile-addresses h2 {
+      margin-bottom: 1rem;
+      color: var(--accent-primary);
+    }
+    .profile-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 1rem;
+      border: 2px solid var(--accent-primary);
+    }
+    .profile-form label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+    .profile-form input {
+      width: 100%;
+      padding: 0.5rem;
+      margin-bottom: 1rem;
+      border-radius: 4px;
+      border: 1px solid var(--border-color);
+      background: var(--input-bg);
+      color: var(--text-primary);
+    }
+    .profile-form input:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 2px rgba(255, 107, 107, 0.1);
+    }
+    .profile-form button {
+      background: var(--accent-primary);
+      color: var(--bg-secondary);
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    .profile-form button:hover {
+      background: var(--button-hover);
+      transform: translateY(-1px);
+    }
+    .orders-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1rem;
+      background: var(--bg-tertiary);
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+    }
+    .orders-table th, .orders-table td {
+      padding: 0.6rem;
+      border-bottom: 1px solid var(--border-color);
+      text-align: left;
+      color: var(--text-primary);
+    }
+    .orders-table th {
+      background: var(--bg-secondary);
+      font-weight: 600;
+    }
+    .order-status {
+      padding: 0.2rem 0.7rem;
+      border-radius: 12px;
+      font-size: 0.95em;
+      color: var(--bg-secondary);
+      font-weight: 600;
+    }
+    .status-delivered { background: var(--success-color); }
+    .status-preparing { background: var(--accent-primary); }
+    .status-cancelled { background: var(--error-color); }
+    .address-list {
+      list-style: none;
+      padding: 0;
+    }
+    .address-list li {
+      background: var(--bg-tertiary);
+      margin-bottom: 0.7rem;
+      padding: 0.7rem 1rem;
+      border-radius: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+    }
+    .address-actions button {
+      background: none;
+      border: none;
+      color: var(--accent-primary);
+      cursor: pointer;
+      margin-left: 0.5rem;
+      font-size: 1.1em;
+      transition: color 0.3s ease;
+    }
+    .address-actions button:hover {
+      color: var(--button-hover);
+    }
+    @media (max-width: 900px) {
+      .profile-container { flex-direction: column; }
+    }
+    .fav-btn {
+      background: none;
+      border: none;
+      color: var(--accent-primary);
+      font-size: 1.2rem;
+      cursor: pointer;
+      margin-left: 0.5rem;
+      transition: color 0.2s;
+    }
+    .fav-btn.favorited i {
+      color: var(--error-color);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <!-- Navbar (copy from your index.html if needed) -->
+    <nav class="navbar">
+      <div class="nav-brand">
+        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=50&q=80" alt="Restaurant Logo" class="logo">
+        <h1>Delicious Bites</h1>
+      </div>
+      <button class="mobile-menu-btn" aria-label="Toggle mobile menu">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div class="nav-container">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="track_order.html">Track order</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+            <i class="fas fa-moon"></i>
+          </button>
+          <div class="cart-icon">
+            <a href="cart.html" class="cart-icon">
+              <i class="fas fa-shopping-cart"></i>
+              <span class="cart-count">0</span>
+            </a>
+          </div>
+          <div class="user-profile">
+            <i class="fas fa-user-circle"></i>
+            <div class="dropdown-content" id="userDropdown">
+              <!-- Guest User Options (shown when not logged in) -->
+              <div class="guest-options">
+                <a href="login.html">Login</a>
+                <a href="signup.html">Sign Up</a>
+              </div>
+              <!-- Logged In User Options (shown when logged in) -->
+              <div class="logged-in-options" style="display: none;">
+                <div class="user-info">
+                  <span class="user-name">Welcome!</span>
+                  <span class="user-email"></span>
+                </div>
+                <a href="profile.html" class="active">My Profile</a>
+                <a href="orders.html">My Orders</a>
+                <a href="#" id="logoutBtn">Logout</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main>
+    
+    <div class="profile-container">
+      <!-- Profile Info -->
+      <section class="profile-info">
+        <h2>My Profile</h2>
+        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User Avatar" class="profile-avatar" id="profileAvatar">
+        <form class="profile-form" id="profileForm">
+          <div class="form-group">
+            <label for="profileName">Name</label>
+            <input type="text" id="profileName" value="John Doe" required>
+          </div>
+          <div class="form-group">
+            <label for="profileEmail">Email</label>
+            <input type="email" id="profileEmail" value="john@example.com" required>
+          </div>
+          <div class="form-group">
+            <label for="profileMobile">Mobile Number</label>
+            <input type="tel" id="profileMobile" value="9876543210" required>
+            <div class="mobile-validation" style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.25rem;">
+              Format: 10-digit number (e.g., 9876543210)
+            </div>
+          </div>
+          <button type="submit">Save Changes</button>
+        </form>
+      </section>
+      <!-- Previous Orders -->
+      <section class="profile-orders">
+        <h2>Previous Orders</h2>
+        <table class="orders-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Date</th>
+              <th>Items</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="ordersList">
+            <tr>
+              
+              <td>1001</td>
+              <td>2024-06-01</td>
+              <td>Paneer Tikka, Butter Chicken <button class="fav-btn" onclick="toggleFavorite('Paneer Tikka', this)" aria-label="Toggle favorite for Paneer Tikka">
+  <i class="far fa-heart"></i>
+</button></td>
+              <td><span class="order-status status-delivered">Delivered</span></td>
+            </tr>
+            <tr>
+              <td>1002</td>
+              <td>2024-06-03</td>
+              <td>Veg Biryani <button class="fav-btn" onclick="toggleFavorite('Paneer Tikka', this)" aria-label="Toggle favorite for Veg Biryani">
+  <i class="far fa-heart"></i>
+</button></td>
+              <td><span class="order-status status-preparing">Preparing</span></td>
+            </tr>
+            <tr>
+              <td>1003</td>
+              <td>2024-06-05</td>
+              <td>Chole Bhature <button class="fav-btn" onclick="toggleFavorite('Paneer Tikka', this)" aria-label="Toggle favorite for Chole Bhature">
+  <i class="far fa-heart"></i>
+</button></td>
+              <td><span class="order-status status-cancelled">Cancelled</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+      <!-- Saved Addresses -->
+      <section class="profile-addresses">
+        <h2>Saved Addresses</h2>
+        <ul class="address-list" id="addressList">
+          <li>
+            123 Main St, City
+            <span class="address-actions">
+              <button onclick="editAddress(this)" title="Edit" aria-label="Edit address"><i class="fas fa-edit"></i></button>
+              <button onclick="deleteAddress(this)" title="Delete" aria-label="Delete address"><i class="fas fa-trash"></i></button>
+            </span>
+          </li>
+          <li>
+            456 Park Ave, City
+            <span class="address-actions">
+              <button onclick="editAddress(this)" title="Edit" aria-label="Edit address"><i class="fas fa-edit"></i></button>
+              <button onclick="deleteAddress(this)" title="Delete" aria-label="Delete address"><i class="fas fa-trash"></i></button>
+            </span>
+          </li>
+        </ul>
+        <button onclick="addAddress()" style="margin-top:0.5rem;">Add New Address</button>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section contact-info">
+        <h4>Contact Us</h4>
+        <p>Delicious Bites Restaurant</p>
+        <p>123 Main Street, Your City</p>
+        <p>Phone: +91 98765 43210</p>
+        <p>Email: info@deliciousbites.com</p>
+      </div>
+      <div class="footer-section quick-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="profile.html">Profile</a></li>
+        </ul>
+      </div>
+      <div class="footer-section social-media">
+        <h4>Follow Us</h4>
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+      </div>
+      <div class="footer-section hours">
+        <h4>Opening Hours</h4>
+        <p>Mon-Sun: 10:00 AM - 11:00 PM</p>
+      </div>
+    </div>
+    <p>&copy; 2024 Delicious Bites. All rights reserved.</p>
+  </footer>
+  <script src="script.js"></script>
+  <script src="profile.js"></script>
+  <script src="chat-widget.js"></script>
+</body>
+</html>
